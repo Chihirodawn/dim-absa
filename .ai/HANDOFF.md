@@ -1,5 +1,14 @@
 # 最近一次 AI 交接
 
+## 2026-10-18：README追加双周科研进展
+
+- 当前目标：按用户要求，将已审阅的双周周报追加到README末尾。
+- 修改：README.md、.ai/TASKS.md、本HANDOFF；原有README正文保留，新增10月5—11日/10月12—18日进展及Task 1后续计划。
+- 关键边界：Task 1上周为历史实现和结果复核；新增27B SFT/RL主要属于Task 3。本周无新训练或Dev/Test成绩，四篇论文未全部精读，回归感知方法未复现。
+- 历史更正：旧Task 1 Test1.1168对应seed42 epoch1.5 internal-Val-best（记录official Dev0.9069386），不应继续视为原文所称official-Dev-selected；本次仅在新章节更正，保留历史正文。
+- 验证：README原始内容前缀、日期/结果边界与git diff --check；无新实验、代码或数据上传。当前main变更基于62456fb，发布提交由Git记录，更新分支采用原HEAD校验。
+- 下一步：精读RAFT/RAIL，固定划分复现已有Task 1回归头基线，再设计与生成式SFT的对照；后续实验源码/完整配置尚未同步。
+
 ## 2026-09-21：Task 2/3 中英文实验总结发布
 
 - 当前目标：把 2026-09 的完整 Task 2/3 实验过程、Qwen 与通用大模型的能力分工、
