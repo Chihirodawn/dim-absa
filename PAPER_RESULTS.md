@@ -53,7 +53,7 @@ cF1        = 2 × cPrecision × cRecall / (cPrecision + cRecall)
 
 ## 3. 本项目英文 Restaurant Test 结果
 
-| 任务 | 论文最终指标 | 严格 Dev 冻结结果 | Test 观察值 | 论文同数据集最佳结果 |
+| 任务 | 论文最终指标 | 严格 Dev 冻结结果 | 最新 Test 观察值 | 论文同数据集最佳结果 |
 |---|---|---:|---:|---:|
 | Task 1 | `RMSE_VA` ↓ | **1.1427** | 1.1094（mean 21 模型，诊断） | 1.1035 |
 | Task 2 | `cF1` ↑ | **0.616578** | 0.6420（Kimi + 关系 RoBERTa） | 0.7021 |

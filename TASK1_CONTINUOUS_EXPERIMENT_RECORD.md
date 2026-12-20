@@ -216,7 +216,7 @@ Test 好需要进一步解释，不能在 Dev 上复现提升前把它当作稳�
 
 ### 多种子验证与可复现的 21 模型集成
 
-原版三种子训练脚本存在漏洞：CLI 的 `--seed` 从未传给 `torch.manual_seed`，三个
+早期三种子训练脚本存在漏洞：CLI 的 `--seed` 从未传给 `torch.manual_seed`，三个
 "种子"实为同进程随机运行，实际 RNG 种子没有记录，无法从零复现。补救方式：新建
 `train_mean_seeded10.py`，每次运行随机抽取 `rng_seed` 并写入
 `experiment_config.json`，再固定该种子训练，逐 run 可复现。
@@ -452,7 +452,7 @@ lora_config = LoraConfig(
 - **优化器**：AdamW，差分学习率（LoRA 1e-4, head 1e-3），warmup 0.1 + linear decay
 - **精度**：bf16，gradient checkpointing
 - **硬件**：SeetaCloud RTX 4090 D (24GB)，batch_size=4, grad_accum=4
-- **早停轮次**：epoch 2.0
+- **训练时长**：约 5 小时到 epoch 2.0，触发 early stopping
 
 ### Checkpoint 保存
 
@@ -515,4 +515,5 @@ epoch 1.75 的 Dev=0.8522 是全局最佳，已保存到本地 `step_15386_epoch
 5. **单 checkpoint 方差问题**：之前实验记录显示 Test 方差很大（1.10-1.40），
    我们的 1.1168 可能是好运气。要确认 Qwen3-8B 是否真的更好，需要多种子验证。
 
-6. **模型对照**：Qwen3-8B + LoRA 在单卡 4090 上训练 2 个 epoch，效果优于 RoBERTa-large。
+6. **训练效率**：Qwen3-8B + LoRA 在单卡 4090 上约 5 小时跑完 2 epochs，
+   比 RoBERTa-large 慢很多（RoBERTa 约 70 分钟），但效果更好。

@@ -1,5 +1,6 @@
 # Task 1 Mean Pooling 随机初始化实验清单（21 模型）
 
+生成时间：2026-08-19
 云端：SeetaCloud CQA RTX 4090 D，torch 2.6.0+cu124（重启后），transformers 5.15.0
 训练入口：`scripts/task1_optimization/train_mean_seeded10.py`（简单版 mean pooling：
 SemEval 预训练编码器 + 解冻后 12 层 + LogSigma，无 Opinion 辅助、无 VA 均衡采样，
